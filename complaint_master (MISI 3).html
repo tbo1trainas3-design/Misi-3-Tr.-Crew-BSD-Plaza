@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Master: Peak Hour SOP Trainer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fef08a; background-image: radial-gradient(#d1d1d1 1px, transparent 1px); background-size: 20px 20px; }
+        .comic-card { background: #fff; border: 4px solid #000; box-shadow: 10px 10px 0px 0px rgba(0,0,0,1); border-radius: 24px; }
+        .input-box { background: #f3f4f6; border: 3px solid #000; box-shadow: 4px 4px 0px 0px rgba(0,0,0,1); }
+        .btn-main { background: #10b981; border: 3px solid #000; box-shadow: 6px 6px 0px 0px rgba(0,0,0,1); transition: 0.1s; cursor: pointer; }
+        .btn-main:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0px 0px rgba(0,0,0,1); }
+        .btn-game { background: #fff; border: 3px solid #000; box-shadow: 5px 5px 0px 0px rgba(0,0,0,1); cursor: pointer; }
+        .progress-bar { border: 3px solid #000; height: 24px; background: #fff; }
+        .modal-card { background: #fff; border: 4px solid #000; border-radius: 24px; }
+        .border-green { border-color: #22c55e; }
+        .border-red { border-color: #ef4444; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+    <div id="game-container" class="w-full max-w-md">
+        <!-- Landing View -->
+        <div id="view-landing" class="comic-card p-8 text-center">
+            <div class="mb-4">
+                <div class="inline-block p-4 bg-white border-4 border-black rounded-xl shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                    <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="black"/></svg>
+                </div>
+            </div>
+            <h1 class="text-3xl font-black uppercase mb-2">COMPLAINT MASTER</h1>
+            <div class="bg-black text-white py-1 px-4 rounded-lg inline-block text-sm font-bold mb-8">PEAK HOUR SOP TRAINER</div>
+            
+            <div class="text-left mb-6">
+                <label class="font-black block mb-2 text-sm">NAMA LENGKAP KARYAWAN</label>
+                <input type="text" id="in-name" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" class="w-full p-4 input-box font-bold mb-4" placeholder="Masukkan nama...">
+                <label class="font-black block mb-2 text-sm">NIK KARYAWAN</label>
+                <input type="text" id="in-nik" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="w-full p-4 input-box font-bold mb-6" placeholder="NIK ANGKA ONLY">
+            </div>
+            <button onclick="app.start()" class="w-full text-white font-black text-xl p-4 btn-main uppercase">MULAI VERIFIKASI 🚀</button>
+            <div class="mt-8 text-xs font-black border-t-2 border-black pt-4">EDUCATION & TRAINING DEPT. © 2026</div>
+        </div>
+
+        <!-- Game View -->
+        <div id="view-game" class="hidden comic-card p-8">
+            <div class="flex justify-between text-xs mb-2">
+                <span class="font-black">PROGRESS</span>
+                <span id="prog-txt" class="font-black">0%</span>
+            </div>
+            <div class="progress-bar rounded-lg w-full mb-6"><div id="pb" class="h-full bg-blue-500 w-0 transition-all duration-300"></div></div>
+            
+            <div class="flex justify-between text-sm mb-4">
+                <div id="kru-info" class="font-black border-2 border-black px-2">Kru: 1/7</div>
+                <div id="skor-info" class="font-black border-2 border-black px-2 bg-yellow-300">Skor: 0</div>
+            </div>
+            
+            <h3 id="scenario-title" class="text-lg font-black mb-2 uppercase text-blue-600"></h3>
+            <p id="scenario-text" class="font-bold text-gray-700 mb-6"></p>
+            <div id="options-box" class="space-y-3"></div>
+        </div>
+
+        <!-- Result View -->
+        <div id="view-result" class="hidden comic-card p-8 text-center">
+            <div class="text-4xl mb-4">👀</div>
+            <h2 class="text-2xl font-black mb-4 uppercase">LAPORAN INSPEKSI</h2>
+            <div id="res-data" class="text-left bg-gray-50 p-4 border-2 border-black font-bold mb-6"></div>
+            <div id="res-score" class="text-6xl font-black mb-2">0%</div>
+            <div id="res-status" class="text-xl font-black text-yellow-500 mb-6"></div>
+            <div id="res-msg" class="p-4 bg-yellow-400 border-4 border-black font-bold mb-6"></div>
+            <button onclick="location.reload()" class="w-full bg-green-500 text-white p-4 font-black btn-main uppercase">SELESAI / MAIN LAGI</button>
+            <div class="mt-8 text-xs font-black border-t-2 border-black pt-4">EDUCATION & TRAINING DEPT. © 2026</div>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div id="modal" class="hidden fixed inset-0 flex items-center justify-center p-4 bg-black/50 z-50">
+        <div id="modal-card" class="modal-card p-6 w-full max-w-sm border-8">
+            <h2 id="modal-title" class="text-2xl font-black mb-2 text-center"></h2>
+            <div id="modal-icon" class="text-5xl text-center mb-4"></div>
+            <p id="modal-text" class="font-bold text-gray-700 mb-6 text-center"></p>
+            <button id="modal-btn" onclick="app.next()" class="w-full bg-yellow-400 border-4 border-black font-black p-4 uppercase">LANJUTKAN</button>
+        </div>
+    </div>
+
+    <script>
+        const app = {
+            level: 0, score: 0, name: '', nik: '',
+            scenarios: [
+                { t: "Antrean Ramai", txt: "Pelanggan: 'Mas, antrean kasir lama banget, saya laper.'", opts: [{t: "Sabar ya kak, antrean panjang wajar.", s:0}, {t: "Mohon maaf atas ketidaknyamanannya, kami upayakan layanan lebih cepat.", s:1}] },
+                { t: "Harga Tidak Sesuai", txt: "Pelanggan: 'Struk ini kenapa tidak promo seperti di flyer?'", opts: [{t: "Wah masa sih salah? Coba cek lagi.", s:0}, {t: "Mohon maaf atas ketidaktelitian kami, mari saya bantu perbaiki.", s:1}] },
+                { t: "Makanan Lama", txt: "Pelanggan: 'Sudah 30 menit, pesanan saya mana?'", opts: [{t: "Tunggu aja kak, dapur sibuk.", s:0}, {t: "Mohon maaf sekali atas keterlambatannya, saya cek ke dapur sekarang.", s:1}] },
+                { t: "Barang Ketinggalan", txt: "Pelanggan: 'Ada barang saya ketinggalan kemarin.'", opts: [{t: "Cari sendiri aja di meja.", s:0}, {t: "Baik Kak, boleh infokan ciri-cirinya? Kami bantu cek.", s:1}] },
+                { t: "Stok Kosong", txt: "Pelanggan: 'Kenapa ayamnya kosong terus?'", opts: [{t: "Iya lagi kosong, mau gimana lagi.", s:0}, {t: "Mohon maaf Kak, stok kosong. Bagaimana jika mencoba menu rekomendasi lain?", s:1}] },
+                { t: "Pelayanan Jutek", txt: "Pelanggan: 'Kru Mas jutek banget tadi!'", opts: [{t: "Namanya juga kerja, jangan baper.", s:0}, {t: "Mohon maaf atas ketidaknyamanannya, kami akan tindak lanjuti.", s:1}] },
+                { t: "Meja Kotor", txt: "Pelanggan: 'Meja kotor kenapa tidak dibersihkan?'", opts: [{t: "Banyak meja lain kok, pindah saja.", s:0}, {t: "Mohon maaf atas kebersihannya, saya akan segera bersihkan.", s:1}] }
+            ],
+            start() {
+                const n = document.getElementById('in-name').value;
+                const nik = document.getElementById('in-nik').value;
+                if(!n || !nik) return alert('Lengkapi data dulu!');
+                this.name = n; this.nik = nik;
+                document.getElementById('view-landing').classList.add('hidden');
+                document.getElementById('view-game').classList.remove('hidden');
+                this.render();
+            },
+            render() {
+                const s = this.scenarios[this.level];
+                const progress = (this.level / this.scenarios.length) * 100;
+                document.getElementById('pb').style.width = progress + "%";
+                document.getElementById('prog-txt').innerText = Math.round(progress) + "%";
+                document.getElementById('kru-info').innerText = `Kru: ${this.level + 1}/${this.scenarios.length}`;
+                document.getElementById('skor-info').innerText = `Skor: ${this.score}`;
+                document.getElementById('scenario-title').innerText = `Kasus ${this.level + 1}: ${s.t}`;
+                document.getElementById('scenario-text').innerText = s.txt;
+                
+                // Shuffle options
+                const shuffled = [...s.opts].sort(() => Math.random() - 0.5);
+                const optBox = document.getElementById('options-box'); optBox.innerHTML = '';
+                shuffled.forEach(o => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full p-4 btn-game font-bold text-left";
+                    btn.innerText = o.t;
+                    btn.onclick = () => this.select(o);
+                    optBox.appendChild(btn);
+                });
+            },
+            select(opt) {
+                const isCorrect = opt.s === 1;
+                if(isCorrect) this.score++;
+                const modal = document.getElementById('modal');
+                document.getElementById('modal-card').className = `modal-card p-6 w-full max-w-sm border-8 ${isCorrect ? 'border-green' : 'border-red'}`;
+                document.getElementById('modal-title').innerText = isCorrect ? "TEPAT SEKALI!" : "PELANGGARAN SOP!";
+                document.getElementById('modal-icon').innerText = isCorrect ? "🎯" : "🚨";
+                document.getElementById('modal-text').innerText = isCorrect ? "Tepat! Penampilan Kru A sudah sepenuhnya sesuai dengan SOP perusahaan. Siap melayani pelanggan!" : "Salah! Masih ada detail yang terlewat. Sebagai Senior Crew, ketelitian adalah kunci. Ayo coba lagi sampai 100%!";
+                modal.classList.remove('hidden');
+            },
+            next() {
+                document.getElementById('modal').classList.add('hidden');
+                this.level++;
+                if(this.level < this.scenarios.length) this.render();
+                else this.finish();
+            },
+            finish() {
+                document.getElementById('view-game').classList.add('hidden');
+                document.getElementById('view-result').classList.remove('hidden');
+                const percent = Math.round((this.score / this.scenarios.length) * 100);
+                document.getElementById('res-data').innerHTML = `Nama: ${this.name}<br>NIK: ${this.nik}`;
+                document.getElementById('res-score').innerText = `${percent}%`;
+                document.getElementById('res-status').innerText = percent === 100 ? "TUNTAS!" : "BELUM TUNTAS - BUTUH 100%";
+                document.getElementById('res-msg').innerText = percent === 100 ? "Selamat! Kamu adalah Complaint Master sejati." : "Hampir sempurna! Masih ada beberapa detail SOP yang terlewat. Sebagai Senior Crew, ketelitian adalah kunci. Ayo coba lagi sampai 100%!";
+            }
+        }
+    </script>
+</body>
+</html>
